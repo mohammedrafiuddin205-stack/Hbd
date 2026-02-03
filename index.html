@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alisha | Eternal Bloom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --primary-dark: #c9184a;
+            --glass: rgba(255, 255, 255, 0.96);
+        }
+
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #fff5f7;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Denser Background Layer */
+        #bg-roam-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .roaming-heart {
+            position: absolute;
+            color: #ffb3c1;
+            opacity: 0.22;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        #heartCanvas {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+        }
+
+        .view.active { display: flex; }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 35px 25px;
+            border-radius: 35px;
+            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.12);
+            width: 90%;
+            max-width: 440px;
+            max-height: 85vh;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+        }
+
+        .scroll-content {
+            overflow-y: auto;
+            padding: 0 10px;
+            margin: 15px 0;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .scroll-content::-webkit-scrollbar { width: 4px; }
+        .scroll-content::-webkit-scrollbar-thumb { background: #ffd0d9; border-radius: 10px; }
+
+        .cursive { font-family: 'Dancing Script', cursive; font-size: 2.4rem; color: var(--primary); margin-bottom: 5px; }
+        h1 { font-weight: 700; font-size: 0.95rem; letter-spacing: 4px; color: #333; text-transform: uppercase; }
+        
+        .body-text { 
+            color: #555; 
+            line-height: 1.8; 
+            font-size: 0.92rem; 
+            text-align: center; 
+            white-space: pre-line;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white; border: none; padding: 18px 45px; border-radius: 50px;
+            font-weight: 700; font-size: 0.8rem; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.94);
+            background: var(--primary-dark);
+        }
+
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            color: var(--primary);
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body onclick="createHeartWave(event)">
+
+    <div id="bg-roam-container"></div>
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="container">
+        <div id="landing" class="view active">
+            <div style="margin-top: 420px; text-align: center;">
+                <p style="letter-spacing: 5px; color: #ff8fab; font-size: 0.7rem; margin-bottom: 25px; font-weight: 700;">ALISHA'S ETERNAL BLOOM</p>
+                <button class="btn-primary" onclick="transitionTo('greeting')">Open Heart</button>
+            </div>
+        </div>
+
+        <div id="greeting" class="view">
+            <div class="card">
+                <h1>Happy Birthday</h1>
+                <div class="cursive">Alisha</div>
+                <div class="scroll-content">
+                    <p class="body-text">
+                        Happy Birthday! My heart is so full thinking about you. You save lives by day and make mine better by night just by being in it. You are truly one of a kind. 
+                        
+                        You illuminate the world, draping every moment in your radiant, beautiful light.
+                    </p>
+                </div>
+                <button class="btn-primary" onclick="transitionTo('apology')">A Private Message</button>
+            </div>
+        </div>
+
+        <div id="apology" class="view">
+            <div class="card">
+                <h1>Sincere Apology</h1>
+                <div class="cursive" style="font-size: 1.8rem;">From My Heart</div>
+                <div class="scroll-content">
+                    <p class="body-text">
+                        Hey, I’ve been sitting here thinking about everything that happened, and I felt like I needed to send you a proper apology because a quick text just doesn’t cover how bad I feel. I am genuinely so sorry for the messages my friends sent. I know how annoying and disrespectful it must have felt to see them saying stuff like that, and honestly, it was immature of them to even go there.
+
+                        I hate that they made you feel uncomfortable or like you’re just some 'topic' for them to joke about. That’s the last thing I ever wanted. Our friendship means the world to me, and you are one of the most important people in my life. You’ve always been there for me, and the fact that my social circle caused you stress really eats at me. I feel like I failed a bit as a best friend by letting them think they could talk like that, even if I wasn't the one saying it.
+
+                        I want you to know that I’m not just saying 'sorry' to move past this; I actually get why you’re angry. You deserve to be treated with respect, and my friends overstepped a massive boundary. I’ve already realized that I need to be more careful about the environment I bring you into, even virtually. I value your peace of mind way more than a few jokes from them.
+
+                        I’ve already told them that they were out of line and that they need to stop. I’m not going to let them disrespect our bond like that again. I really hope you can forgive me, because the thought of you being mad at me—especially over something so stupid that I could have prevented—is honestly the worst feeling.
+
+                        You’re my best friend, and I never want you to feel like being my friend comes with the baggage of dealing with idiots. I’ll do whatever I need to do to make this right and to earn back your trust. I’m giving you some space since I know you’re frustrated, but please know I’m here whenever you’re ready to talk. I really miss our normal vibe and I’m incredibly sorry for the part I played in ruining it today. You mean a lot to me, and I’ll make sure I protect our friendship better from now on.
+                    </p>
+                </div>
+                <button class="btn-primary" onclick="transitionTo('landing')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let heartPoints = [];
+        const count = 8000;
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            heartPoints = [];
+            const scale = Math.min(window.innerWidth / 38, 15);
+
+            for (let i = 0; i < count; i++) {
+                const t = Math.random() * Math.PI * 2;
+                const r = Math.sqrt(Math.random()) * scale;
+                const x = (16 * Math.pow(Math.sin(t), 3)) * r;
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * r;
+                heartPoints.push({
+                    x: canvas.width / 2 + x,
+                    y: canvas.height / 2 + y,
+                    s: Math.random() * 2 + 0.5,
+                    c: `hsl(${Math.random() * 20 + 342}, 100%, ${Math.random() * 15 + 65}%)`
+                });
+            }
+            createRoamingHearts();
+        }
+
+        function createRoamingHearts() {
+            const container = document.getElementById('bg-roam-container');
+            container.innerHTML = '';
+            // Increased count to 45 for denser fill
+            for(let i=0; i<45; i++) {
+                const h = document.createElement('div');
+                h.className = 'roaming-heart';
+                h.innerHTML = '❤';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = Math.random() * 100 + 'vh';
+                h.style.fontSize = (Math.random() * 22 + 8) + 'px';
+                container.appendChild(h);
+                
+                gsap.to(h, {
+                    x: (Math.random() > 0.5 ? "+=" : "-=") + (Math.random() * 80 + 40),
+                    y: (Math.random() > 0.5 ? "+=" : "-=") + (Math.random() * 80 + 40),
+                    opacity: Math.random() * 0.2 + 0.1,
+                    duration: 5 + Math.random() * 5,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const pulse = Math.sin(Date.now() * 0.002) * 0.03 + 1;
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.scale(pulse, pulse);
+            ctx.translate(-canvas.width / 2, -canvas.height / 2);
+            for(let i = 0; i < count; i++) {
+                const p = heartPoints[i];
+                ctx.fillStyle = p.c;
+                ctx.fillRect(p.x, p.y, p.s, p.s);
+            }
+            ctx.restore();
+            requestAnimationFrame(render);
+        }
+
+        function createHeartWave(e) {
+            if (e.target.tagName === 'BUTTON') return;
+            for(let i = 0; i < 8; i++) {
+                const h = document.createElement('div');
+                h.className = 'click-heart';
+                h.innerHTML = '❤';
+                h.style.left = e.clientX + 'px';
+                h.style.top = e.clientY + 'px';
+                document.body.appendChild(h);
+                const a = (i / 8) * Math.PI * 2;
+                gsap.to(h, {
+                    x: Math.cos(a) * 80, y: Math.sin(a) * 80,
+                    opacity: 0, scale: 0.5, duration: 1,
+                    onComplete: () => h.remove()
+                });
+            }
+        }
+
+        function transitionTo(viewId) {
+            const current = document.querySelector('.view.active');
+            const next = document.getElementById(viewId);
+            const card = next.querySelector('.card');
+
+            gsap.to(current, { opacity: 0, scale: 0.95, duration: 0.4, onComplete: () => {
+                current.classList.remove('active');
+                next.classList.add('active');
+                gsap.fromTo(next, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
+                if (card) gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" });
+                gsap.to(canvas, { opacity: viewId === 'landing' ? 1 : 0.08, filter: viewId === 'landing' ? 'blur(0px)' : 'blur(4px)', duration: 0.6 });
+            }});
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        render();
+    </script>
+</body>
+</html>
+
